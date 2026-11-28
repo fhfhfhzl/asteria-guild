@@ -810,3 +810,8 @@ const actions=el('div','townActions511');if(items.length)actions.append(btn('구
 const other=[...speech.querySelectorAll('button')].find(b=>b.textContent.trim()==='다른 주민 만나기');if(other)actions.append(btn('다른 주민 만나기',()=>other.click()));goods.remove();speech.replaceChildren(actions);speech.classList.add('townNpc511');
 };render();
 })();
+
+/* v5.12: recover failed image requests without changing layout */
+document.addEventListener('error',function(e){const img=e.target;if(!(img instanceof HTMLImageElement)||!img.src.includes('/assets/')||img.dataset.retry512)return;img.dataset.retry512='1';const u=new URL(img.src);u.searchParams.set('asset','512');img.src=u.href;},{capture:true});
+document.querySelectorAll('img').forEach(img=>{if(img.complete&&!img.naturalWidth&&img.src.includes('/assets/')){const u=new URL(img.src);u.searchParams.set('asset','512');img.src=u.href}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
