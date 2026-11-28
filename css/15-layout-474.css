@@ -878,3 +878,20 @@ html.autoLandscape482 #app.title500 .titleBrand500 h1{font-size:clamp(30px,6dvh,
 dialog.tutorial491 .tutorialInfo491 h2{color:#392b20!important}
 dialog.tutorial491 .tutorialArt491 img{object-fit:cover!important;object-position:center 15%!important}
 dialog.tutorial491 .tutorialLayout491{grid-template-columns:30% 1fr!important}
+
+/* v5.11 full-screen town shop */
+#app.rpg477.town494 .townRight494>.speech419.townNpc511{height:auto!important;max-height:none!important;bottom:12px!important;left:12px!important;width:43%!important;background:transparent!important;border:0!important;padding:0!important;overflow:visible!important}
+#app .townActions511{display:flex;flex-direction:column;gap:8px;width:100%}
+#app.rpg477.town494 .townActions511 button{min-height:38px!important;font-size:14px!important;background:#eadbb9!important;color:#392b20!important;border:1px solid #b69b69!important;border-radius:5px!important}
+#app.rpg477.town494 .townRight494>.speech419.townTalk511{height:auto!important;max-height:90%!important;overflow:auto!important}
+#app.rpg477.town494 .townShop511{display:flex!important;flex-direction:column;flex:1;min-height:0;width:100%;height:100%;box-sizing:border-box;gap:5px;padding:6px;background:#f1e3c7;color:#392b20}
+#app .townShopHead511{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+#app .townShopHead511 h2{font-size:16px;margin:0}
+#app .townShopGrid511{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));flex:1;min-height:0;gap:5px;overflow:auto}
+#app.rpg477.town494 .townShopGrid511>.shopProduct511{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:0!important;height:auto!important;width:auto!important;padding:4px!important;margin:0!important;background:#f8ebd1!important;color:#392b20!important;border:1px solid #b69b69!important;border-radius:5px!important;overflow:visible!important}
+#app .shopProduct511 img{height:clamp(22px,7dvw,48px)!important;width:100%!important;object-fit:contain!important;flex:none!important}
+#app .shopProduct511 span,#app .shopProduct511 small,#app .shopProduct511 b{color:#392b20!important;font-size:11px!important;white-space:normal!important}
+#app.rpg477.town494 .townShop511 button{background:#dfcda5!important;color:#392b20!important;border:1px solid #b69b69!important;border-radius:4px!important;min-height:24px!important;padding:3px 8px!important}
+#app .townShop511 button:disabled{opacity:.45!important}
+#app .townShop511 [hidden]{display:none!important}
+dialog.tutorial491 .tutorialArt491 img{object-fit:contain!important;object-position:center bottom!important}

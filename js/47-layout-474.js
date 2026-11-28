@@ -791,3 +791,22 @@ const goods=body.querySelector('.shopgoods419');if(goods){const grid=goods.query
 })();
 
 (function(){const prev=render;render=function(){prev();const app=document.querySelector('#app'),body=app?.querySelector('.body474');if(!body)return;if(!['홈','외출','소지품','관리','메뉴','월간 일정'].includes(screen)&&!app.matches('.town494,.life498,.operation487,.settings499,.roster502,.inventory487,.questList486,.questDetail486,.staff484'))body.classList.add('safe510');};render();})();
+
+/* v5.11: town NPC and full-screen shop */
+(function(){
+const prev=render;let mode='',place='',person='',page=0;
+function el(t,c,txt){const e=document.createElement(t);e.className=c||'';if(txt!==undefined)e.textContent=txt;return e}
+function btn(label,fn){const b=el('button','',label);b.type='button';b.onclick=fn;return b}
+function back(){mode='';render()}
+render=function(){prev();const app=document.querySelector('#app'),body=app?.querySelector('.body474');if(screen!=='외출'||!townPlace413){mode='';place='';return}if(place!==townPlace413||person!==townPerson413){mode='';page=0;place=townPlace413;person=townPerson413}
+const frame=body?.querySelector('.townFrame494'),goods=frame?.querySelector('.shopgoods419'),speech=frame?.querySelector('.speech419');if(!frame||!goods||!speech)return;
+const items=[...goods.querySelectorAll('.personalitem40')];const gift=[...speech.querySelectorAll('button')].find(b=>b.textContent.trim()==='선물하기');const talk=[...speech.querySelectorAll('button')].find(b=>/이야기 계속|대화하기/.test(b.textContent)&&!b.disabled)||[...speech.querySelectorAll('button')].find(b=>/townTalk413|extraTalk415/.test(b.getAttribute('onclick')||'')&&!b.disabled);
+if(mode==='buy'){
+const panel=el('section','townShop511'),top=el('div','townShopHead511');top.append(el('h2','',townPlace413+' · 상품 구매'),el('span','','개인 재산 '+money(life34().wallet)),btn('‹ 돌아가기',back));panel.append(top);const grid=el('div','townShopGrid511');panel.append(grid);const nav=el('div','pageNav505');panel.append(nav);
+function draw(){const count=6;page=Math.max(0,Math.min(page,Math.ceil(items.length/count)-1));grid.replaceChildren();items.slice(page*count,page*count+count).forEach(e=>{e.hidden=false;e.style.removeProperty('display');e.classList.remove('product509');e.classList.add('shopProduct511');e.querySelectorAll('button').forEach(b=>{b.hidden=false;b.style.removeProperty('display')});grid.append(e)});if(!items.length)grid.append(el('p','','판매 상품이 없습니다.'));nav.replaceChildren(btn('‹ 이전',()=>{if(page>0){page--;draw()}}),el('span','',(page+1)+' / '+Math.max(1,Math.ceil(items.length/count))),btn('다음 ›',()=>{if((page+1)*count<items.length){page++;draw()}}));nav.hidden=items.length<=count}
+draw();body.replaceChildren(panel);return}
+if(mode==='talk'){goods.remove();const p=el('div','townActions511');if(talk)p.append(btn('다음 대화',()=>talk.click()));p.append(btn('‹ 돌아가기',back));speech.append(p);speech.querySelectorAll('button').forEach(b=>{if(!p.contains(b))b.hidden=true});speech.classList.add('townTalk511');return}
+const actions=el('div','townActions511');if(items.length)actions.append(btn('구매하기',()=>{mode='buy';page=0;render()}));if(talk)actions.append(btn('대화하기',()=>{mode='talk';talk.click();render()}));if(gift){const b=btn('선물하기',()=>gift.click());b.disabled=gift.disabled;actions.append(b)}
+const other=[...speech.querySelectorAll('button')].find(b=>b.textContent.trim()==='다른 주민 만나기');if(other)actions.append(btn('다른 주민 만나기',()=>other.click()));goods.remove();speech.replaceChildren(actions);speech.classList.add('townNpc511');
+};render();
+})();
