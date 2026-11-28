@@ -28,7 +28,7 @@ if(!bottom.children.length){const b=action(home?'월간 일정':'길드 · 월�
 const wallet=element('div','wallet474','<span>보유금</span> <strong>'+money(l.wallet)+'</strong>');panel.append(panelTabs(),body);right.append(wallet,panel,bottom);
 const left=element('div','left474');left.append(art,nav);m.replaceChildren(left,right);m.style.setProperty('--bg474','url("'+bg+'")');app.classList.add('layout474');app.classList.toggle('detail475',!home);
 const h=app.querySelector('header');if(h){const e=h.querySelector('.eyebrow');if(e){e.replaceChildren(element('div','brand474','<strong>길의 등불</strong><small>'+month40()+'</small>'));const links=element('div','header474');links.append(action('기록',()=>go('인생 기록')),action('생활',()=>lifePage424('요리')),action('설정',()=>go('더보기')));if(l.run||blocked34())links.querySelectorAll('button').forEach(b=>b.disabled=true);e.append(links)}h.querySelector('.hud')?.remove();}
-const version=app.querySelector('.title small');if(version)version.textContent='v5.08 · 길의 등불';
+const version=app.querySelector('.title small');if(version)version.textContent='v5.13 · 길의 등불';
 };render();
 })();
 
@@ -565,7 +565,7 @@ render=function(){
  if(screen==='더보기'){
   const quick=body.querySelector('.quick477')||body;
   for(const b of [...quick.querySelectorAll('button')])if(['신문','생활','길드 운영'].includes(b.textContent.trim()))b.remove();
-  quick.append(button('몬스터 도감',()=>showHistory('몬스터 도감'),'book'));
+  
  }
 };render();
 })();
@@ -623,7 +623,7 @@ render=function(){
  function tile(label,icon,fn){const b=button('',fn);b.className='settingTile499';const i=el('img');i.src='assets/ui/'+icon+'.webp';i.alt='';i.onerror=()=>{i.style.display='none'};b.append(i,el('span','',label));return b}
  if(category==='기록'){
   const cards=el('div','settingCards499');
-  const entries=[['연대기','book',()=>showStory('연대기')],['인생 기록','book',()=>go('인생 기록')],['능력치','magic',()=>go('능력치')],['몬스터 도감','book',()=>showHistory('몬스터 도감')],['엔딩 기록','book',()=>go('엔딩')],['역사 및 도감','book',()=>go('역사')],['영웅 이야기','book',()=>go('영웅 이야기')],['인간관계','users',()=>go('관계')]];
+  const entries=[['연대기','book',()=>showStory('연대기')],['인생 기록','book',()=>go('인생 기록')],['능력치','magic',()=>go('능력치')],['엔딩 기록','book',()=>go('엔딩')],['역사 및 도감','book',()=>go('역사')],['영웅 이야기','book',()=>go('영웅 이야기')],['인간관계','users',()=>go('관계')]];
   for(const [n,i,f] of entries)cards.append(tile(n,i,f));content.append(cards);
  }else if(category==='저장 관리'){
   const cards=el('div','settingCards499 saveCards499');
@@ -658,7 +658,7 @@ render=function(){
  const controls=title.querySelector('.av-settings');
  const actions=[...title.querySelectorAll('button')].filter(b=>!b.closest('.av-settings')&&/^(새로운 이야기|이어하기|저장 데이터 가져오기)$/.test(b.textContent.trim()));
  const stage=el('div','titleStage500'),art=el('img','titleArt500');art.src='assets/scenes/new-guild.webp';art.alt='';
- const shade=el('div','titleShade500'),brand=el('div','titleBrand500'),menu=el('div','titleMenu500'),version=el('small','titleVersion500','v5.08 · 길의 등불');
+ const shade=el('div','titleShade500'),brand=el('div','titleBrand500'),menu=el('div','titleMenu500'),version=el('small','titleVersion500','v5.13 · 길의 등불');
  brand.append(el('small','','ASTERIA CHRONICLES'),el('h1','','길의 등불'),el('p','','떠나는 사람에게 길을 밝히고, 돌아오는 사람에게 불을 밝혀 두리라.'));
  if(!settings){
   for(const b of actions)menu.append(b);
@@ -815,3 +815,20 @@ const other=[...speech.querySelectorAll('button')].find(b=>b.textContent.trim()=
 document.addEventListener('error',function(e){const img=e.target;if(!(img instanceof HTMLImageElement)||!img.src.includes('/assets/')||img.dataset.retry512)return;img.dataset.retry512='1';const u=new URL(img.src);u.searchParams.set('asset','512');img.src=u.href;},{capture:true});
 document.querySelectorAll('img').forEach(img=>{if(img.complete&&!img.naturalWidth&&img.src.includes('/assets/')){const u=new URL(img.src);u.searchParams.set('asset','512');img.src=u.href}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+
+/* v5.13 fixed activity cards and monthly paper */
+(function(){
+const prev=render;const pages=new Map();
+function el(t,c,v){const e=document.createElement(t);e.className=c||'';if(v!==undefined)e.textContent=v;return e}
+function button(t,f){const e=el('button','',t);e.type='button';e.onclick=f;return e}
+function paginate(root,items,count,key){if(!root||items.length<=count)return;let p=Math.min(pages.get(key)||0,Math.ceil(items.length/count)-1);const nav=el('div','fixedNav513');root.after(nav);function draw(){items.forEach((e,i)=>e.hidden=i<p*count||i>=(p+1)*count);nav.replaceChildren(button('‹ 이전',()=>{if(p>0){p--;draw()}}),el('span','',(p+1)+' / '+Math.ceil(items.length/count)),button('다음 ›',()=>{if((p+1)*count<items.length){p++;draw()}}));pages.set(key,p)}draw()}
+function monthly(body){const day=Math.floor(state.time/1440),end=Math.floor(day/30)*30,start=end-30;const paper=el('article','monthlyPaper513');paper.append(el('h2','','아스테리아 월보'));if(end===0){paper.append(el('p','','첫 달이 끝나면 월보가 발행됩니다.'));body.replaceChildren(paper);return}paper.append(el('small','',date(start*1440).split(' · ')[0]+' · 월간 소식'));const logs=state.logs.filter(x=>x.time>=start*1440&&x.time<end*1440),qs=state.quests.filter(q=>q.finished>=start*1440&&q.finished<end*1440);const news=newsState33();const stories=(news.canon513||[]).filter(x=>x.day>=start&&x.day<end);const articles=stories.slice(-3).map(x=>[x.title,x.body]);const market=state.market18?.history||[],last=market.find(x=>x.day===end-1);if(articles.length<3&&last)articles.push(['경제 소식','월말 물가 지수 '+last.index]);const important=logs.find(x=>/재난|범람|폭설|화재|폭염/.test(x.text));if(articles.length<3&&important)articles.push(['지역 소식',important.text.slice(0,100)]);for(const [title,bodyText] of articles){const a=el('section','');a.append(el('h3','',title),el('p','',bodyText));paper.append(a)}paper.append(el('footer','','길드 의뢰 · 성공 '+qs.filter(q=>q.status==='success').length+'건 / 실패 '+qs.filter(q=>q.status==='failed').length+'건'));body.replaceChildren(paper)}
+render=function(){prev();const app=$('#app'),body=app?.querySelector('.body474');if(!state||!body||state.dialogue)return;
+for(const b of body.querySelectorAll('button'))if(b.textContent.trim()==='몬스터 도감')b.remove();
+if(screen==='신문'){monthly(body);return}
+if(screen==='생활'){const panel=body.querySelector('.lifePanel498');if(panel){const track=panel.querySelector('.staticTrack505,.lifeTrack498');if(track){track.style.transform='none';track.classList.add('lifeCards513');panel.querySelectorAll('.pageNav505,.lifeArrow498').forEach(e=>e.remove());const rows=[...track.children];rows.forEach(e=>{e.hidden=false;const icon=el('span','lifeIcon513',lifeTab424==='요리'?'♨':lifeTab424==='집'?'⌂':'◇');e.prepend(icon)});paginate(track,rows,2,'life:'+lifeTab424)}panel.classList.add('lifeVisible513')}return}
+if(app.matches('.town494,.home477,.planning477,.settings499,.inventory487,.roster502'))return;
+const candidates=[...body.querySelectorAll('.grid,.worldList503,.financeStats504>.grid')].filter(e=>e.children.length>4&&!e.querySelector('.pageNav505')&&!e.closest('[hidden]'));
+for(const [i,g] of candidates.entries()){const items=[...g.children].filter(e=>!e.hidden);if(items.length>4){g.classList.add('fixedGrid513');paginate(g,items,4,screen+':'+i)}}
+};render();
+})();
