@@ -28,7 +28,7 @@ if(!bottom.children.length){const b=action(home?'월간 일정':'길드 · 월�
 const wallet=element('div','wallet474','<span>보유금</span> <strong>'+money(l.wallet)+'</strong>');panel.append(panelTabs(),body);right.append(wallet,panel,bottom);
 const left=element('div','left474');left.append(art,nav);m.replaceChildren(left,right);m.style.setProperty('--bg474','url("'+bg+'")');app.classList.add('layout474');app.classList.toggle('detail475',!home);
 const h=app.querySelector('header');if(h){const e=h.querySelector('.eyebrow');if(e){e.replaceChildren(element('div','brand474','<strong>길의 등불</strong><small>'+month40()+'</small>'));const links=element('div','header474');links.append(action('기록',()=>go('인생 기록')),action('생활',()=>lifePage424('요리')),action('설정',()=>go('더보기')));if(l.run||blocked34())links.querySelectorAll('button').forEach(b=>b.disabled=true);e.append(links)}h.querySelector('.hud')?.remove();}
-const version=app.querySelector('.title small');if(version)version.textContent='v5.13 · 길의 등불';
+const version=app.querySelector('.title small');if(version)version.textContent='v5.14 · 길의 등불';
 };render();
 })();
 
@@ -658,7 +658,7 @@ render=function(){
  const controls=title.querySelector('.av-settings');
  const actions=[...title.querySelectorAll('button')].filter(b=>!b.closest('.av-settings')&&/^(새로운 이야기|이어하기|저장 데이터 가져오기)$/.test(b.textContent.trim()));
  const stage=el('div','titleStage500'),art=el('img','titleArt500');art.src='assets/scenes/new-guild.webp';art.alt='';
- const shade=el('div','titleShade500'),brand=el('div','titleBrand500'),menu=el('div','titleMenu500'),version=el('small','titleVersion500','v5.13 · 길의 등불');
+ const shade=el('div','titleShade500'),brand=el('div','titleBrand500'),menu=el('div','titleMenu500'),version=el('small','titleVersion500','v5.14 · 길의 등불');
  brand.append(el('small','','ASTERIA CHRONICLES'),el('h1','','길의 등불'),el('p','','떠나는 사람에게 길을 밝히고, 돌아오는 사람에게 불을 밝혀 두리라.'));
  if(!settings){
   for(const b of actions)menu.append(b);
@@ -792,25 +792,6 @@ const goods=body.querySelector('.shopgoods419');if(goods){const grid=goods.query
 
 (function(){const prev=render;render=function(){prev();const app=document.querySelector('#app'),body=app?.querySelector('.body474');if(!body)return;if(!['홈','외출','소지품','관리','메뉴','월간 일정'].includes(screen)&&!app.matches('.town494,.life498,.operation487,.settings499,.roster502,.inventory487,.questList486,.questDetail486,.staff484'))body.classList.add('safe510');};render();})();
 
-/* v5.11: town NPC and full-screen shop */
-(function(){
-const prev=render;let mode='',place='',person='',page=0;
-function el(t,c,txt){const e=document.createElement(t);e.className=c||'';if(txt!==undefined)e.textContent=txt;return e}
-function btn(label,fn){const b=el('button','',label);b.type='button';b.onclick=fn;return b}
-function back(){mode='';render()}
-render=function(){prev();const app=document.querySelector('#app'),body=app?.querySelector('.body474');if(screen!=='외출'||!townPlace413){mode='';place='';return}if(place!==townPlace413||person!==townPerson413){mode='';page=0;place=townPlace413;person=townPerson413}
-const frame=body?.querySelector('.townFrame494'),goods=frame?.querySelector('.shopgoods419'),speech=frame?.querySelector('.speech419');if(!frame||!goods||!speech)return;
-const items=[...goods.querySelectorAll('.personalitem40')];const gift=[...speech.querySelectorAll('button')].find(b=>b.textContent.trim()==='선물하기');const talk=[...speech.querySelectorAll('button')].find(b=>/이야기 계속|대화하기/.test(b.textContent)&&!b.disabled)||[...speech.querySelectorAll('button')].find(b=>/townTalk413|extraTalk415/.test(b.getAttribute('onclick')||'')&&!b.disabled);
-if(mode==='buy'){
-const panel=el('section','townShop511'),top=el('div','townShopHead511');top.append(el('h2','',townPlace413+' · 상품 구매'),el('span','','개인 재산 '+money(life34().wallet)),btn('‹ 돌아가기',back));panel.append(top);const grid=el('div','townShopGrid511');panel.append(grid);const nav=el('div','pageNav505');panel.append(nav);
-function draw(){const count=6;page=Math.max(0,Math.min(page,Math.ceil(items.length/count)-1));grid.replaceChildren();items.slice(page*count,page*count+count).forEach(e=>{e.hidden=false;e.style.removeProperty('display');e.classList.remove('product509');e.classList.add('shopProduct511');e.querySelectorAll('button').forEach(b=>{b.hidden=false;b.style.removeProperty('display')});grid.append(e)});if(!items.length)grid.append(el('p','','판매 상품이 없습니다.'));nav.replaceChildren(btn('‹ 이전',()=>{if(page>0){page--;draw()}}),el('span','',(page+1)+' / '+Math.max(1,Math.ceil(items.length/count))),btn('다음 ›',()=>{if((page+1)*count<items.length){page++;draw()}}));nav.hidden=items.length<=count}
-draw();body.replaceChildren(panel);return}
-if(mode==='talk'){goods.remove();const p=el('div','townActions511');if(talk)p.append(btn('다음 대화',()=>talk.click()));p.append(btn('‹ 돌아가기',back));speech.append(p);speech.querySelectorAll('button').forEach(b=>{if(!p.contains(b))b.hidden=true});speech.classList.add('townTalk511');return}
-const actions=el('div','townActions511');if(items.length)actions.append(btn('구매하기',()=>{mode='buy';page=0;render()}));if(talk)actions.append(btn('대화하기',()=>{mode='talk';talk.click();render()}));if(gift){const b=btn('선물하기',()=>gift.click());b.disabled=gift.disabled;actions.append(b)}
-const other=[...speech.querySelectorAll('button')].find(b=>b.textContent.trim()==='다른 주민 만나기');if(other)actions.append(btn('다른 주민 만나기',()=>other.click()));goods.remove();speech.replaceChildren(actions);speech.classList.add('townNpc511');
-};render();
-})();
-
 /* v5.12: recover failed image requests without changing layout */
 document.addEventListener('error',function(e){const img=e.target;if(!(img instanceof HTMLImageElement)||!img.src.includes('/assets/')||img.dataset.retry512)return;img.dataset.retry512='1';const u=new URL(img.src);u.searchParams.set('asset','512');img.src=u.href;},{capture:true});
 document.querySelectorAll('img').forEach(img=>{if(img.complete&&!img.naturalWidth&&img.src.includes('/assets/')){const u=new URL(img.src);u.searchParams.set('asset','512');img.src=u.href}});
@@ -826,9 +807,12 @@ function monthly(body){const day=Math.floor(state.time/1440),end=Math.floor(day/
 render=function(){prev();const app=$('#app'),body=app?.querySelector('.body474');if(!state||!body||state.dialogue)return;
 for(const b of body.querySelectorAll('button'))if(b.textContent.trim()==='몬스터 도감')b.remove();
 if(screen==='신문'){monthly(body);return}
-if(screen==='생활'){const panel=body.querySelector('.lifePanel498');if(panel){const track=panel.querySelector('.staticTrack505,.lifeTrack498');if(track){track.style.transform='none';track.classList.add('lifeCards513');panel.querySelectorAll('.pageNav505,.lifeArrow498').forEach(e=>e.remove());const rows=[...track.children];rows.forEach(e=>{e.hidden=false;const icon=el('span','lifeIcon513',lifeTab424==='요리'?'♨':lifeTab424==='집'?'⌂':'◇');e.prepend(icon)});paginate(track,rows,2,'life:'+lifeTab424)}panel.classList.add('lifeVisible513')}return}
+if(screen==='생활'){const panel=body.querySelector('.lifePanel498');if(panel){const track=panel.querySelector('.staticTrack505,.lifeTrack498');if(track){track.style.transform='none';track.classList.add('lifeCards513');panel.querySelectorAll('.pageNav505,.lifeArrow498').forEach(e=>e.remove());const rows=[...track.children];rows.forEach(e=>{e.hidden=false;const icon=el('span','lifeIcon513',lifeTab424==='요리'?'♨':lifeTab424==='집'?'⌂':'◇');/* decorative placeholder removed */});paginate(track,rows,2,'life:'+lifeTab424)}panel.classList.add('lifeVisible513')}return}
 if(app.matches('.town494,.home477,.planning477,.settings499,.inventory487,.roster502'))return;
 const candidates=[...body.querySelectorAll('.grid,.worldList503,.financeStats504>.grid')].filter(e=>e.children.length>4&&!e.querySelector('.pageNav505')&&!e.closest('[hidden]'));
 for(const [i,g] of candidates.entries()){const items=[...g.children].filter(e=>!e.hidden);if(items.length>4){g.classList.add('fixedGrid513');paginate(g,items,4,screen+':'+i)}}
 };render();
 })();
+
+/* v5.14: preserve native controls and simplify life navigation */
+(function(){const prev=render;render=function(){prev();const app=document.querySelector('#app'),body=app?.querySelector('.body474');if(!body||!state||state.dialogue)return;if(screen==='생활'){const tabs=body.querySelector('.lifeTabs424');if(tabs){for(const b of tabs.querySelectorAll('button'))if(/동물|반려|사육/.test(b.textContent))b.remove();body.prepend(tabs);}if(/동물|반려|사육/.test(lifeTab424)){lifePage424('요리');return;}}};render();})();
