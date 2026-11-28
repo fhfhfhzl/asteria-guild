@@ -810,3 +810,46 @@ html.autoLandscape482 #app.title500 .titleBrand500 h1{font-size:clamp(30px,6dvh,
 #app .separateGrid508 img{width:45px!important;height:45px!important;object-fit:contain!important}
 #app .result19,html.autoLandscape482 #app .result19{position:absolute!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;width:min(60%,340px)!important;max-height:75%!important;padding:9px!important;overflow:hidden!important}
 #app .resultOk472{width:auto!important;min-width:70px!important;align-self:center!important;margin:auto!important}
+
+/* v5.09 compact readable layout */
+#app.rpg477 .body474 [hidden]{display:none!important}
+#app.rpg477 .tile509{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;position:relative!important;background:#f6e8ca!important;color:#392b20!important;border:1px solid #b69b69!important;border-radius:6px!important;padding:5px!important;min-height:0!important}
+#app.rpg477 .tile509 .icon509{width:30px!important;height:30px!important;flex:none}
+#app.rpg477 .tile509 span{position:static!important;transform:none!important;background:none!important;color:inherit!important;padding:0!important;font-size:12px!important;line-height:1.2!important}
+#app.rpg477 .settingsFrame499,#app.rpg477 .settingsContent499{min-height:0!important;flex:1!important;display:flex!important;flex-direction:column!important}
+#app.rpg477 .settingCards499{flex:1!important;min-height:0!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+#app.rpg477 .settingsTabs499 button{color:#392b20!important;background:#dfcba5!important}
+#app.rpg477 .settingsTabs499 button.active499{color:#fff!important;background:#536d51!important}
+#app.rpg477 .body474.ops509,#app.rpg477.finance504 .body474,#app.rpg477.policy504 .body474{display:flex!important;flex-direction:column!important;gap:3px!important;min-height:0!important}
+#app.rpg477 .ops509>*,#app.rpg477.finance504 .body474>*,#app.rpg477.policy504 .body474>*{flex-shrink:0!important}
+#app.rpg477 .financeFrame504{flex:1 1 0!important;min-height:0!important}
+#app.rpg477 .financeStats504>.card{flex:none!important;min-height:48px!important}
+#app.rpg477 .financeStats504>.grid{flex:1!important;grid-template-rows:repeat(3,minmax(28px,1fr))!important}
+#app.rpg477 .financeStats504 .card{padding:3px!important;line-height:1.15!important}
+#app.rpg477 .financeStats504 .ops-value{font-size:13px!important}
+#app.rpg477 .financeStats504 .value{font-size:19px!important}
+#app.rpg477 .financeStats504 small{font-size:10px!important;line-height:1.15!important}
+#app.rpg477 .worldFrame503 .world-map{flex:1!important;min-height:120px!important}
+#app.rpg477 .worldFrame503>.card{padding:4px!important}
+#app.rpg477 .worldFrame503 .world-map>*{max-width:100%!important}
+#app.rpg477 .worldList503 button{background:#f4e7ca!important;border:1px solid #b69e73!important;color:#392b20!important}
+#app.rpg477.town494 .townRight494>.shopgoods419{height:57%!important;max-height:none!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+#app.rpg477.town494 .townRight494>.speech419{height:37%!important;max-height:none!important;display:flex!important;flex-direction:column!important;gap:2px!important;padding:5px!important}
+#app.rpg477.town494 .townRight494 .staticShop505{flex:1 1 0!important;min-height:0!important;grid-auto-rows:minmax(0,1fr)!important}
+#app.rpg477.town494 .product509{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;height:100%!important;color:#fff1d3!important}
+#app.rpg477.town494 .product509 *:not(button){color:#fff1d3!important}
+#app.rpg477.town494 .product509 img{height:30px!important;width:100%!important;object-fit:contain!important}
+#app.rpg477.town494 .townRight494 button{color:#392b20!important;background:#eadbb9!important;border:1px solid #b69b69!important;min-height:24px!important;opacity:1!important}
+#app.rpg477.town494 .townRight494 button:disabled{opacity:.55!important}
+#app.rpg477.town494 .townRight494 .pageNav505{min-height:22px!important}
+#app.rpg477.life498 .lifeToolbar498{top:32px!important;z-index:5!important}
+#app.rpg477.life498 .lifeToolbar498 button{background:#30271f!important;color:#fff1d3!important;border:1px solid #b69b69!important;min-height:25px!important}
+#app.rpg477.life498 .lifeToolbar498 button.primary{background:#536d51!important}
+#app.rpg477.life498 .lifePanel498{top:66px!important;width:45%!important}
+#app.rpg477.life498 .lifePanel498 button{background:#eadbb9!important;color:#392b20!important;border:1px solid #b69b69!important;min-height:25px!important}
+#app.rpg477.life498 .lifePanel498 button *{color:inherit!important}
+#app.rpg477 .staticTrack505{grid-auto-rows:minmax(0,1fr)!important}
+#app.rpg477 .staticTrack505 .lifeRow424{padding:5px!important;min-height:0!important}
+#app.rpg477 .invLayout459{min-height:0!important;flex:1!important}
+#app.rpg477 .invLayout459>section{min-height:0!important}
+#app.rpg477 .body474 .pageNav505{flex:none!important}
