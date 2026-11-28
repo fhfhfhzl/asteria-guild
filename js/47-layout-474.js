@@ -785,7 +785,9 @@ function pages(root,items,count){if(!root||items.length<=count||root.dataset.pag
 render=function(){prev();const app=document.querySelector('#app');if(!app||!state)return;
 for(const b of app.querySelectorAll('.management497>button,.settingCards499>.settingTile499')){const label=b.textContent.trim(),d=paths[label]||paths['의뢰 보고'];b.querySelectorAll('img,svg').forEach(e=>e.remove());b.classList.remove('anchor501');b.classList.add('tile509');b.prepend(svg(d))}
 const body=app.querySelector('.body474');if(!body)return;
-if(screen==='운영'){body.classList.add('ops509');const cards=[...body.children].filter(e=>e.matches('.card,.grid,details'));if(cards.length>3)pages(body,cards,3)}
+if(screen==='운영'){body.classList.add('ops509');const cards=[...body.children].filter(e=>e.matches('.card,.grid,details'));/* v5.10: keep operation controls in their natural flow */}
 const goods=body.querySelector('.shopgoods419');if(goods){const grid=goods.querySelector('.staticShop505');if(grid){grid.querySelectorAll('.personalitem40').forEach(e=>e.classList.add('product509'))}}
 };render();
 })();
+
+(function(){const prev=render;render=function(){prev();const app=document.querySelector('#app'),body=app?.querySelector('.body474');if(!body)return;if(!['홈','외출','소지품','관리','메뉴','월간 일정'].includes(screen)&&!app.matches('.town494,.life498,.operation487,.settings499,.roster502,.inventory487,.questList486,.questDetail486,.staff484'))body.classList.add('safe510');};render();})();

@@ -766,7 +766,7 @@ html.autoLandscape482 #app.title500 .titleBrand500 h1{font-size:clamp(30px,6dvh,
 #app.rpg477.town494 .townFrame494>.shopart419>span{position:absolute!important;left:auto!important;right:8px!important;bottom:66px!important;z-index:2!important;background:#30271fcc!important;color:#fff1d3!important;padding:3px 7px!important}
 
 /* v5.08 fixed screens */
-#app.rpg477 .body474,#app.rpg477 .body474 section,#app.rpg477 .body474 .card,#app .titleSettings500,#app .pickerPanel503{overflow:hidden!important;scroll-snap-type:none!important}
+#app.rpg477 .body474{scroll-snap-type:none!important}
 #app .svg508{width:26px;height:26px;flex:none;display:block;color:inherit}
 #app.rpg477 .dock477>button{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:7px!important;padding:3px!important}
 #app.rpg477 .dock477 .svg508{width:21px;height:21px}
@@ -853,3 +853,28 @@ html.autoLandscape482 #app.title500 .titleBrand500 h1{font-size:clamp(30px,6dvh,
 #app.rpg477 .invLayout459{min-height:0!important;flex:1!important}
 #app.rpg477 .invLayout459>section{min-height:0!important}
 #app.rpg477 .body474 .pageNav505{flex:none!important}
+
+/* v5.10: content-safe layout */
+#app.rpg477.full479:not(.town494):not(.life498):not(.operation487):not(.settings499):not(.roster502):not(.inventory487) .body474{display:block!important;overflow:auto!important;min-height:0!important;overscroll-behavior:contain}
+#app.rpg477.full479 .body474.safe510>*{height:auto!important;max-height:none!important;min-height:fit-content!important;flex:none!important;overflow:visible!important}
+#app.rpg477.full479 .body474.safe510 .card,#app.rpg477.full479 .body474.safe510 section{height:auto!important;max-height:none!important;min-height:fit-content!important;overflow:visible!important}
+#app.rpg477.full479 .body474.safe510 h2,#app.rpg477.full479 .body474.safe510 h3{margin:3px 0!important;font-size:15px!important}
+#app.rpg477.full479 .body474.safe510 p{margin:4px 0!important}
+#app.rpg477 .body474.safe510 .financeFrame504{display:grid!important;grid-template-columns:1fr 1fr!important;min-height:0!important;height:auto!important}
+#app.rpg477 .body474.safe510 .financeStats504>.grid{grid-template-rows:none!important;grid-auto-rows:minmax(48px,auto)!important;height:auto!important}
+#app.rpg477 .body474.safe510 .financeStats504 .card{min-height:48px!important}
+#app.rpg477 .body474.safe510 .financeFrame504>.card{overflow:visible!important}
+#app.rpg477.settings499 .settingsTabs499 button.active499,#app.rpg477 .settingTabs499 button.active499{background:#536d51!important;color:#fff!important}
+#app.rpg477.settings499 .settingCards499>.tile509{background:#f6e8ca!important;border:1px solid #b69b69!important;color:#392b20!important}
+#app.rpg477.town494 .townRight494>.shopgoods419{height:64%!important;overflow:auto!important;max-height:none!important}
+#app.rpg477.town494 .townRight494>.speech419{height:29%!important;overflow:auto!important}
+#app.rpg477.town494 .townRight494 .staticShop505{flex:none!important;min-height:100px!important;height:auto!important;grid-auto-rows:auto!important}
+#app.rpg477.town494 .townRight494 .product509{height:auto!important;min-height:100px!important;overflow:visible!important;justify-content:flex-start!important}
+#app.rpg477.town494 .townRight494 .product509 img{height:36px!important;min-height:36px!important;flex:none!important;display:block!important}
+#app.rpg477.town494 .townRight494 .product509 button,#app.rpg477.town494 .townRight494 .pageNav505 button{display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;min-height:26px!important;background:#eadbb9!important;color:#392b20!important}
+#app.rpg477.town494 .townRight494 .product509 button *{color:inherit!important}
+#app.rpg477.town494 .townRight494 .pageNav505{flex:none!important}
+#app.rpg477 .body474 [hidden]{display:none!important}
+dialog.tutorial491 .tutorialInfo491 h2{color:#392b20!important}
+dialog.tutorial491 .tutorialArt491 img{object-fit:cover!important;object-position:center 15%!important}
+dialog.tutorial491 .tutorialLayout491{grid-template-columns:30% 1fr!important}
