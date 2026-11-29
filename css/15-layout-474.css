@@ -913,17 +913,19 @@ dialog.tutorial491 .tutorialArt491 img{object-fit:contain!important;object-posit
 #app .monthlyPaper513 section{border-top:1px solid #b69b69;padding:3px 0;flex:none}
 #app .monthlyPaper513 footer{position:static!important;font-size:12px;color:#392b20}
 
-/* v5.14 UI recovery */
-#app .body474{min-height:0!important;overflow:auto!important;pointer-events:auto!important;}
-#app .lifeTabs424{position:relative!important;inset:auto!important;z-index:20!important;display:flex!important;flex-wrap:wrap;gap:6px;pointer-events:auto!important;flex-shrink:0;background:#e7d9bc;padding:8px;}
-#app .lifeTabs424 button{position:relative!important;pointer-events:auto!important;color:#38291b!important;min-height:34px;}
-#app .lifeStage498{position:relative!important;min-height:0;overflow:auto!important;}
-#app .lifeArt498{pointer-events:none!important;}
-#app .lifePanel498{position:relative!important;inset:auto!important;z-index:2;overflow:visible!important;}
-#app .townFrame494 .speech419,#app .townFrame494 .shopgoods419{position:relative!important;inset:auto!important;overflow:visible!important;z-index:3;pointer-events:auto!important;}
-#app .townFrame494{overflow:auto!important;min-height:0!important;}
-#app .townFrame494 button{pointer-events:auto!important;}
-#app .management497{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;gap:10px!important;}
-#app .management497>button{grid-column:auto!important;min-height:78px!important;height:auto!important;position:relative;border:1px solid #a58a53!important;border-radius:5px!important;background:linear-gradient(145deg,#514331,#29251e)!important;color:#f1dfb8!important;box-shadow:inset 0 0 0 3px #ffffff12,0 3px 8px #30251530;padding:12px!important;}
-#app .management497>button svg{color:#d9bb79!important;width:30px!important;height:30px!important;}
-#app .fixedNav513{position:relative!important;inset:auto!important;z-index:5;display:flex!important;justify-content:center;gap:10px;flex-shrink:0;}
+/* v5.15 compact fixed viewport */
+#app.rpg477 .body474,#app.rpg477 .lifeStage498,#app.rpg477 .townFrame494{overflow:hidden!important;min-height:0!important;}
+#app.rpg477 .body474 button:not(.anchor501):not(.tile509){min-height:28px!important;padding:3px 8px!important;font-size:12px!important;line-height:1.25!important;}
+#app.rpg477 .management497{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important;gap:6px!important;min-height:0!important;}
+#app.rpg477 .management497>button.tile509{height:auto!important;min-height:0!important;max-height:64px!important;padding:4px!important;gap:3px!important;background:#f6e8ca!important;color:#392b20!important;border:1px solid #b69b69!important;}
+#app.rpg477 .management497>button svg{width:22px!important;height:22px!important;}
+#app.rpg477.life498 .lifeToolbar498{z-index:30!important;pointer-events:auto!important;top:4px!important;}
+#app.rpg477.life498 .lifeTabs424{display:flex!important;position:relative!important;gap:5px!important;pointer-events:auto!important;}
+#app.rpg477.life498 .lifeArt498{pointer-events:none!important;}
+#app.rpg477 .pageNav505,#app.rpg477 .fixedNav513{flex:none!important;display:flex;align-items:center;justify-content:center;gap:6px;min-height:28px!important;}
+#app.rpg477 .pageNav505[hidden],#app.rpg477 .fixedNav513[hidden]{display:none!important;}
+#app.rpg477 .townShopGrid511{overflow:hidden!important;}
+#app.rpg477 .townMenu515{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:center;height:100%;}
+#app.rpg477 .townRight494>.speech419.townMenu515{height:auto!important;max-height:none!important;overflow:visible!important;}
+#app.rpg477 .townDetail515{display:flex;flex-direction:column;gap:5px;height:100%;min-height:0;overflow:hidden;}
+#app.rpg477 .townDetail515>.shopgoods419,#app.rpg477 .townDetail515>.speech419{position:static!important;width:100%!important;height:auto!important;max-height:none!important;flex:1;min-height:0;overflow:hidden!important;}
