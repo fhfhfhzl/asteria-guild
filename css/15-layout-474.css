@@ -1062,3 +1062,9 @@ dialog.scene423 .line423 button{align-self:end;min-height:32px!important;backgro
 #app.rpg477.roster502 #member-list>.visual23 .portrait{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:0!important;flex:1 1 0!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important}
 #app.rpg477.roster502 #member-list>.visual23 .portrait img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;transform:none!important;aspect-ratio:auto!important}
 #app.rpg477.roster502 #member-list>.visual23 .visualbody23{flex:0 0 auto!important;min-width:0!important;width:100%!important}
+
+/* Town interaction controls: independent readable surfaces */
+#app.rpg477.town494 .townActions518{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-content:center!important}
+#app.rpg477.town494 .townActions518>button{display:flex!important;align-items:center!important;justify-content:center!important;background:#38483e!important;color:#fff1d3!important;border:1px solid #b69b69!important;border-radius:6px!important;min-height:36px!important;font-weight:600!important;font-size:13px!important;text-shadow:none!important;opacity:1!important}
+#app.rpg477.town494 .townActions518>button *{color:inherit!important}
+#app.rpg477.town494 .townActions518>button:disabled{opacity:.5!important}
