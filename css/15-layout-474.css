@@ -1037,3 +1037,13 @@ dialog.tutorial491 .tutorialArt491 img{object-fit:contain!important;object-posit
 #app.rpg477.life498 .lifeStage518{flex:1 1 0!important;height:auto!important;min-height:0!important}
 #app.rpg477.life498 .lifeStage518 .lifeArt498{pointer-events:none!important}
 #app.rpg477.life498 .lifeStage518 .lifePanel498{top:6px!important;bottom:6px!important}
+
+/* v5.18 personal event CG presentation */
+dialog.scene423[open]{display:grid!important;grid-template-rows:minmax(0,1fr) auto;box-sizing:border-box;width:min(96vw,1000px)!important;height:min(92dvh,720px)!important;max-height:92dvh!important;max-width:96vw!important;overflow:hidden!important;margin:auto!important;border:1px solid #b69b69!important;border-radius:8px!important;background:#202d27!important}
+dialog.scene423 .cg423{height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;background-position:center!important}
+dialog.scene423 .cg423.cgFrame467{background:#181c17!important}
+dialog.scene423 .cg423 .eventCG467{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+dialog.scene423 .line423{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px!important;padding:8px 12px!important;background:#f4e6ca!important;color:#30271f!important}
+dialog.scene423 .line423 small{grid-column:1/-1;color:#536d51!important;font-weight:700}
+dialog.scene423 .line423 p{color:#30271f!important;font-size:clamp(12px,2.5vh,16px)!important;line-height:1.4!important;overflow-wrap:anywhere}
+dialog.scene423 .line423 button{align-self:end;min-height:32px!important;background:#38483e!important;color:#fff1d3!important;border:1px solid #a68a56!important;padding:5px 12px!important;white-space:nowrap}
