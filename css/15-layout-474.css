@@ -985,3 +985,17 @@ dialog.tutorial491 .tutorialArt491 img{object-fit:contain!important;object-posit
 #app.rpg477 .ops517 .card{border-color:#a68a56!important}
 #app.rpg477 .ops517 label{margin:2px 0!important;font-size:11px!important}
 #app.rpg477 .ops517 select,#app.rpg477 .ops517 .select503{min-height:24px!important;height:auto!important;padding:2px 5px!important}
+
+/* v5.17 inventory */
+#app.rpg477.inventory487 .invLayout459{grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;gap:6px!important}
+#app.rpg477.inventory487 .invGrid459{gap:5px!important}
+#app.rpg477.inventory487 .invSlot459{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:3px!important;background:#f4e6ca!important;color:#30271f!important;border:1px solid #a68a56!important;border-radius:5px!important;overflow:hidden!important}
+#app.rpg477.inventory487 .invSlot459.selected459{outline:2px solid #49664e!important;outline-offset:-2px;background:#e6d5aa!important}
+#app.rpg477.inventory487 .invSlot459 img{flex:1 1 0!important;min-height:0!important;max-height:65%!important;width:80%!important;object-fit:contain!important}
+#app.rpg477.inventory487 .invSlot459 span{font-size:10px!important;line-height:1.2!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere!important;text-align:center!important}
+#app.rpg477.inventory487 .invSlot459>b{position:absolute;top:3px;right:3px;background:#38483e;color:#fff1d3;padding:1px 4px;border-radius:3px;font-size:10px}
+#app.rpg477.inventory487 .emptySlot459{background:#e6d9bf!important;border:1px dashed #b5a17b!important;border-radius:5px}
+#app.rpg477.inventory487 .invDetail459{background:#f4e6ca!important;color:#30271f!important;border:1px solid #a68a56!important;border-radius:6px!important;gap:3px!important;padding:6px!important}
+#app.rpg477.inventory487 .invDetail459 h3,#app.rpg477.inventory487 .invDetail459 p{margin:2px 0!important;line-height:1.25!important}
+#app.rpg477.inventory487 .invPager459{display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;flex:none!important}
+#app.rpg477.inventory487 .invPager459 button{min-width:42px!important;min-height:28px!important}
