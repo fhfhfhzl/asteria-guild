@@ -1030,3 +1030,10 @@ dialog.tutorial491 .tutorialArt491 img{object-fit:contain!important;object-posit
 #app.rpg477.town494 .townActions518 button{white-space:normal!important;word-break:keep-all!important;min-height:30px!important;height:auto!important;pointer-events:auto!important}
 #app.rpg477 .townDetail515>.speech419{display:flex!important;flex-direction:column!important;background:#f4e6ca!important;color:#30271f!important;padding:8px!important;box-sizing:border-box!important}
 #app.rpg477 .townDetail515>.shopgoods419{display:flex!important;flex-direction:column!important}
+
+/* v5.18 independent life navigation */
+#app.rpg477.life498 .body474{display:flex!important;flex-direction:column!important;gap:4px!important;min-height:0!important}
+#app.rpg477.life498 .lifeToolbar498.lifeNav518{position:relative!important;inset:auto!important;flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;z-index:10!important}
+#app.rpg477.life498 .lifeStage518{flex:1 1 0!important;height:auto!important;min-height:0!important}
+#app.rpg477.life498 .lifeStage518 .lifeArt498{pointer-events:none!important}
+#app.rpg477.life498 .lifeStage518 .lifePanel498{top:6px!important;bottom:6px!important}
