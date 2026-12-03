@@ -1047,3 +1047,13 @@ dialog.scene423 .line423{display:grid!important;grid-template-columns:minmax(0,1
 dialog.scene423 .line423 small{grid-column:1/-1;color:#536d51!important;font-weight:700}
 dialog.scene423 .line423 p{color:#30271f!important;font-size:clamp(12px,2.5vh,16px)!important;line-height:1.4!important;overflow-wrap:anywhere}
 dialog.scene423 .line423 button{align-self:end;min-height:32px!important;background:#38483e!important;color:#fff1d3!important;border:1px solid #a68a56!important;padding:5px 12px!important;white-space:nowrap}
+
+/* v5.18 integration: hidden state wins over forced card layouts */
+#app.rpg477.life498 .lifeCards513>.lifeRow424[hidden],
+#app.rpg477.life498 .lifeTrack498>.lifeRow424[hidden],
+#app.rpg477.roster502 #member-list>.visual23[hidden],
+#app.rpg477.roster502 #member-list>.visual23[style*="display: none"],
+#app.rpg477.roster502 #member-list>.visual23[style*="display:none"]{display:none!important}
+#app.rpg477 .opsCards517:has(>.card:not([hidden])):not(:has(>.card:not([hidden])~.card:not([hidden]))){grid-template-columns:minmax(0,1fr)!important}
+#app.rpg477 .questPartyNav517,#app.rpg477 .recruitNav517,#app.rpg477 .opsNav517,#app.rpg477 .storyNav517,#app.rpg477 .pageNav505{flex-shrink:0!important;min-height:26px!important}
+#app.rpg477 .questPartyNav517 button,#app.rpg477 .recruitNav517 button,#app.rpg477 .opsNav517 button,#app.rpg477 .storyNav517 button,#app.rpg477 .pageNav505 button{white-space:nowrap!important;min-width:0!important}
