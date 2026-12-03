@@ -968,3 +968,20 @@ dialog.tutorial491 .tutorialArt491 img{object-fit:contain!important;object-posit
 #app.rpg477.roster502 .recruitOff517{display:none!important}
 #app.rpg477.roster502 .applicant-entry{background:#f4e6ca!important;color:#30271f!important;border:1px solid #a68a56!important;border-radius:6px!important;padding:5px!important}
 #app.rpg477 .recruitNav517{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;font-size:12px}
+
+/* v5.17 operations */
+#app.rpg477 .body474.ops517{display:flex!important;flex-direction:column!important;gap:5px!important;min-height:0!important}
+#app.rpg477 .opsTabs517{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;flex:none!important;margin:0!important}
+#app.rpg477 .opsTabs517 button{min-height:28px!important;height:28px!important;background:#38483e!important;color:#f8e9c9!important}
+#app.rpg477 .opsTabs517 button.primary{background:#d9bf89!important;color:#30271f!important}
+#app.rpg477 .opsCards517{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1 1 0!important;min-height:0!important}
+#app.rpg477 .opsCards517>.card{min-height:0!important;margin:0!important;padding:6px!important;background:#f4e6ca!important;color:#30271f!important;border:1px solid #a68a56!important}
+#app.rpg477 .opsCards517>.card:only-of-type{grid-column:1/-1}
+#app.rpg477 .opsCards517>.card[hidden]{display:none!important}
+#app.rpg477 .opsCards517 h3,#app.rpg477 .opsCards517 p{margin:3px 0!important;font-size:12px!important}
+#app.rpg477 .opsNav517{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;font-size:12px}
+#app.rpg477.finance504 .financeFrame504{display:grid!important;grid-template-columns:1fr 1fr!important;flex:1 1 0!important;min-height:0!important;gap:6px!important}
+#app.rpg477.finance504 .financeStats504>.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
+#app.rpg477 .ops517 .card{border-color:#a68a56!important}
+#app.rpg477 .ops517 label{margin:2px 0!important;font-size:11px!important}
+#app.rpg477 .ops517 select,#app.rpg477 .ops517 .select503{min-height:24px!important;height:auto!important;padding:2px 5px!important}
